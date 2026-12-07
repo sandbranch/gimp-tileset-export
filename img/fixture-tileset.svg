@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 560 424" width="560" height="424" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">
+<defs><pattern id="chk" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f3f1ea"/><rect width="4" height="4" fill="#dedad0"/><rect x="4" y="4" width="4" height="4" fill="#dedad0"/></pattern></defs>
+<rect x="0" y="0" width="552" height="416" fill="url(#chk)"/>
+<rect x="8" y="8" width="128" height="128" fill="rgb(40,160,60)"/>
+<text x="13" y="23" font-size="12" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">0</text>
+<rect x="144" y="8" width="128" height="128" fill="rgb(120,120,130)"/>
+<text x="149" y="23" font-size="12" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">1</text>
+<rect x="280" y="8" width="128" height="128" fill="rgb(220,130,20)"/>
+<text x="285" y="23" font-size="12" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">2</text>
+<rect x="416" y="8" width="128" height="128" fill="rgb(30,90,200)"/>
+<text x="421" y="23" font-size="12" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">3</text>
+<rect x="8" y="144" width="128" height="128" fill="rgb(20,110,230)"/>
+<text x="13" y="159" font-size="12" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">4</text>
+<rect x="144" y="144" width="128" height="128" fill="rgb(40,140,240)"/>
+<text x="149" y="159" font-size="12" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">5</text>
+<rect x="280" y="144" width="128" height="128" fill="rgb(60,170,250)"/>
+<text x="285" y="159" font-size="12" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">6</text>
+<rect x="416" y="144" width="128" height="128" fill="rgb(200,40,40)"/>
+<text x="421" y="159" font-size="12" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">7</text>
+<rect x="8" y="280" width="128" height="128" fill="rgb(250,200,30)"/>
+<text x="13" y="295" font-size="12" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">8</text>
+<rect x="144" y="280" width="128" height="128" fill="rgb(250,120,20)"/>
+<text x="149" y="295" font-size="12" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">9</text>
+<rect x="280" y="280" width="128" height="128" fill="rgb(140,60,170)"/>
+<text x="285" y="295" font-size="12" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">10</text>
+<text x="421" y="295" font-size="12" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">11</text>
+<polygon points="8,8 136,8 136,136 8,136" fill="rgba(255,255,255,0.28)" stroke="#111" stroke-width="2.5" stroke-dasharray="7 4" stroke-linejoin="round"/>
+<polygon points="144,136 208,8 272,136" fill="rgba(255,255,255,0.28)" stroke="#111" stroke-width="2.5" stroke-dasharray="7 4" stroke-linejoin="round"/>
+<polygon points="344,40 480,40 480,104 344,104" fill="rgba(255,255,255,0.28)" stroke="#111" stroke-width="2.5" stroke-dasharray="7 4" stroke-linejoin="round"/>
+<circle cx="480" cy="208" r="48" fill="rgba(255,255,255,0.28)" stroke="#111" stroke-width="2.5" stroke-dasharray="7 4"/>
+<path d="M122 258 L158 258 M152 253 L158 258 L152 263" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+<path d="M122 258 L158 258 M152 253 L158 258 L152 263" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+<path d="M258 258 L294 258 M288 253 L294 258 L288 263" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+<path d="M258 258 L294 258 M288 253 L294 258 L288 263" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+<path d="M122 394 L158 394 M152 389 L158 394 L152 399" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+<path d="M122 394 L158 394 M152 389 L158 394 L152 399" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+</svg>

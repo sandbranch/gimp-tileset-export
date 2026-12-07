@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tileset Export for GIMP 3: tilesets for Tiled and Godot 4</title>
+<meta name="description" content="Paint a tileset in GIMP 3 and export a PNG with Tiled .tsx/.tsj and a Godot 4 TileSet: tile size, margin and spacing, classes and properties, collision polygons and animations, from the XCF itself.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tileset Export for GIMP 3">
+<meta property="og:description" content="A PNG and, next to it, the metadata GIMP could not write so far: classes, properties, collision and animations for Tiled and Godot 4.">
+<meta property="og:url" content="https://sandbranch.github.io/gimp-tileset-export/">
+<meta property="og:image" content="https://sandbranch.github.io/gimp-tileset-export/img/main-map.png">
+<meta property="og:image:alt" content="A small map drawn with the test tileset's tiles: the image Tiled's renderer must match pixel for pixel">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="kin" aria-label="Related sandbranch tools">
+  <span class="kin-label">sandbranch for 3D and game artists</span>
+  <a href="https://sandbranch.github.io/gimp-blender-link/">GIMP Link for Blender</a>
+  <a href="https://sandbranch.github.io/gimp-uv-tools/">UV Tools</a>
+  <a href="./" aria-current="page">Tileset Export</a>
+</nav>
+
+<header class="head">
+  <div class="title">
+    <h1>Tileset Export <small>for GIMP 3</small></h1>
+    <p class="lede">Paint a tileset in GIMP and export it for the level editors: a PNG,
+    and next to it the metadata that GIMP could not write so far. Tile size,
+    margin and spacing, tile classes and custom properties, collision polygons
+    and animations, for <b>Tiled</b> and <b>Godot 4</b>.</p>
+    <p class="tags"><span>.png</span><span>.tsx</span><span>.tsj</span><span>.tres</span><span>.png.import</span></p>
+  </div>
+</header>
+
+<main>
+
+<section class="sheet" aria-label="A tileset and what the XCF says about it">
+  <figure class="fixture">
+    <img src="img/fixture-tileset.svg" width="560" height="424"
+         alt="A tileset of 4 by 3 tiles of 16 pixels with a margin and spacing of 1. Dashed outlines show collision shapes on tiles 0, 1, 2 and 3 and a circle on tile 7; arrows run from tile 4 to 5 to 6 and from 8 to 9 for two animations; tile 11 is empty.">
+    <figcaption>The tileset the tests build in GIMP, drawn from
+    <code>tests/fixtures.py</code>: 16x16 tiles, margin 1, spacing 1. Dashed:
+    collision paths. Arrows: animation frames.</figcaption>
+  </figure>
+
+  <div class="layers" aria-label="The XCF's layers and paths">
+    <p class="dock">Layers and paths in the XCF</p>
+    <ul class="tree">
+      <li class="grp">properties
+        <ul>
+          <li><span class="lbl"><i class="c">Grass</i> <i class="k">solid</i>=<i class="v">true</i> <i class="k">speed</i>=<i class="v">1.5</i> <i class="k">name</i>=<i class="v">"Big Rock"</i></span> <em>on 0</em></li>
+          <li><span class="lbl"><i class="c">Wall</i> <i class="k">solid</i>=<i class="v">true</i> <i class="k">hp:int</i>=<i class="v">3</i> <i class="k">probability</i>=<i class="v">0.5</i></span> <em>on 1</em></li>
+          <li><span class="lbl"><i class="k">tint</i>=<i class="v">#ff8000</i></span> <em>on 2</em></li>
+          <li><span class="lbl"><i class="c">tileset: Terrain</i> <i class="k">author</i>=<i class="v">David</i></span></li>
+        </ul>
+      </li>
+      <li>anim:torch (80ms) <em>on 8, 9</em></li>
+      <li class="grp">anim:water (150ms)
+        <ul>
+          <li>f3 <em>on 6</em></li>
+          <li>f2 (300ms) <em>on 5</em></li>
+          <li>f1 <em>on 4</em></li>
+        </ul>
+      </li>
+      <li>tiles</li>
+      <li class="path">collision <em>0, 1</em></li>
+      <li class="path">collision ground <em>across 2 and 3</em></li>
+      <li class="path">collision circle <em>7</em></li>
+    </ul>
+    <p class="arrow">File &gt; Export Tileset...</p>
+    <ul class="files">
+      <li>main.png</li><li>main.tsx</li><li>main.tsj</li><li>main.tres</li><li>main.png.import</li>
+    </ul>
+  </div>
+</section>
+
+<section class="proof">
+  <img src="img/main-map.png" width="64" height="32" class="px"
+       alt="A map of 4 by 2 tiles: green, grey, orange, blue; blue, yellow, purple and one empty cell">
+  <p>Every test run builds that XCF in a headless GIMP, exports it, and then asks
+  the editors themselves: <b>Tiled 1.12.2</b> reads the <code>.tsx</code> and
+  <code>.tsj</code> and its <code>tmxrasterizer</code> draws a map with the tileset,
+  compared pixel by pixel with this picture (made from the fixture's colours, not
+  from an export); <b>Godot 4.7.2</b> loads the <code>.tres</code> and checks atlas,
+  polygons, animations and custom data.</p>
+</section>
+
+<section class="sec" id="start">
+  <h2><span class="tid t0">0</span>Quick start</h2>
+  <ol class="steps">
+    <li>Draw your tiles on a grid, for example 16x16 pixels.</li>
+    <li><b>Image &gt; Configure Grid</b>: spacing 16 x 16 (the tile size), offset 0.</li>
+    <li>Optional metadata: a layer group named <code>properties</code> with a text
+      layer on a tile saying <code>Grass solid=true</code>; a path named
+      <code>collision</code> around the solid part of a tile; a layer group named
+      <code>anim:water</code> with one layer per frame, each on its own tile.</li>
+    <li>Save the XCF, then <b>File &gt; Export Tileset...</b>, tick what you need, OK.
+      Next to <code>tiles.xcf</code> you get <code>tiles.png</code> and <code>tiles.tsx</code>
+      (and <code>tiles.tsj</code>, <code>tiles.tres</code>, <code>tiles.png.import</code> if ticked).</li>
+    <li>From then on <b>File &gt; Repeat Tileset Export</b> exports again with the same
+      settings, without a dialog. Give it a shortcut in Edit &gt; Keyboard Shortcuts.</li>
+  </ol>
+</section>
+
+<section class="sec" id="grid">
+  <h2><span class="tid t1">1</span>The tile grid</h2>
+  <p>With <b>Tile size from: Image grid</b>, the grid of Image &gt; Configure Grid says
+  where the tiles are:</p>
+  <table>
+    <thead><tr><th>Configure Grid</th><th>means</th></tr></thead>
+    <tbody>
+      <tr><td>spacing (width x height)</td><td>the tile size plus the spacing between tiles</td></tr>
+      <tr><td>offset (x, y)</td><td>the margin: where the first tile starts</td></tr>
+    </tbody>
+  </table>
+  <p>16x16 tiles with a 1 pixel margin and 1 pixel between tiles is a grid of
+  17x17 with an offset of 1, and Spacing 1 in the dialog. Or give tile size,
+  margin and spacing directly. As in Tiled and Godot, only whole tiles count.</p>
+</section>
+
+<section class="sec" id="labels">
+  <h2><span class="tid t2">2</span>Classes and properties: labels</h2>
+  <p>Make a layer group named <code>properties</code>. Every layer in it is a label
+  for the tile under <b>its top left corner</b>. The easiest label is a text layer:
+  take the Text tool, click on a tile and type. The group is never part of the
+  PNG, so you can keep the labels on while you paint.</p>
+<pre class="term"><code><i class="c">Grass</i> <i class="k">solid</i>=<i class="v">true</i> <i class="k">speed</i>=<i class="v">1.5</i> <i class="k">name</i>=<i class="v">"Big Rock"</i>
+<i class="c">Wall</i> <i class="k">hp:int</i>=<i class="v">3</i> <i class="k">probability</i>=<i class="v">0.5</i>
+<i class="k">tint</i>=<i class="v">#ff8000</i></code></pre>
+  <ul>
+    <li>The first word without <code>=</code> is the tile's <b>class</b>.</li>
+    <li><code>name=value</code> is a custom property, typed from its value: bool, int,
+      float, <code>#rrggbb</code> colour, or string. <code>name:type=value</code> says the type
+      (<code>string</code>, <code>int</code>, <code>float</code>, <code>bool</code>, <code>color</code>, <code>file</code>).</li>
+    <li><code>probability=0.5</code> is the tile's probability, in both editors.</li>
+    <li>A label named <code>tileset: Terrain author=David</code> is for the tileset itself.</li>
+  </ul>
+  <p class="note">Mistakes do not stop the export: it says what it left out.</p>
+</section>
+
+<section class="sec" id="collision">
+  <h2><span class="tid t3">3</span>Collision shapes: paths</h2>
+  <p>Every path whose name begins with <code>collision</code> gives collision
+  polygons, one per stroke. A stroke inside one tile is that tile's polygon; a
+  stroke that crosses tiles is cut at the tile edges into one polygon for each
+  tile it covers, so a platform's outline can be drawn once across several
+  tiles. Curves become straight segments (to within 0.25 pixels).</p>
+  <p>In Tiled each polygon is an object in the tile's collision group; in Godot
+  they are polygons of physics layer 0.</p>
+</section>
+
+<section class="sec" id="anim">
+  <h2><span class="tid t4">4</span>Animations: <code>anim:</code> layer groups</h2>
+  <p>A layer group named <code>anim:&lt;name&gt;</code> is an animation: each layer in it
+  is one frame, <b>the bottom layer first</b>, as in GIMP's Filters &gt; Animation &gt;
+  Playback. Paint each frame on a tile of its own; the animation belongs to the
+  first frame's tile.</p>
+<pre class="term"><code><i class="c">anim:water</i> <i class="v">(150ms)</i>        <i class="m">&lt;- 150 ms for each frame</i>
+    frame 3               <i class="m">&lt;- third frame, on tile 6</i>
+    frame 2 <i class="v">(300ms)</i>       <i class="m">&lt;- second frame, on tile 5, 300 ms</i>
+    frame 1               <i class="m">&lt;- first frame, on tile 4</i></code></pre>
+  <p>A single layer named <code>anim:torch (80ms)</code> that covers several tiles is an
+  animation too, a strip of frames. Godot holds an animation only as frames next
+  to each other in a row; other animations are written for Tiled only, and the
+  export says so.</p>
+</section>
+
+<section class="sec" id="files">
+  <h2><span class="tid t5">5</span>The files</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>File</th><th>When</th><th>What</th></tr></thead>
+    <tbody>
+      <tr><td><code>tiles.png</code></td><td>always</td><td>the tileset image</td></tr>
+      <tr><td><code>tiles.tsx</code></td><td>Tiled .tsx (on by default)</td><td>Tiled tileset, TMX format 1.10</td></tr>
+      <tr><td><code>tiles.tsj</code></td><td>Tiled .tsj</td><td>the same as JSON</td></tr>
+      <tr><td><code>tiles.tres</code></td><td>Godot TileSet .tres</td><td>Godot 4 TileSet resource</td></tr>
+      <tr><td><code>tiles.png.import</code></td><td>only if there is none</td><td>Godot's import settings for the PNG</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Every file is written to a temporary file and renamed over the old one, so
+  an editor that watches it never reads half of it. Terrains and Wang sets are
+  not made from GIMP, but they are kept: the Wang sets you made in Tiled and the
+  terrains you made in Godot survive the next export.</p>
+  <p><b>Extrude tiles by</b> N repeats each tile's edge pixels N pixels outward,
+  against seams between tiles under filtering; the <code>.tsx</code> and
+  <code>.tres</code> say the new margin and spacing, so tile ids stay the same.</p>
+</section>
+
+<section class="sec two" id="editors">
+  <div>
+    <h2><span class="tid t6">6</span>In Tiled</h2>
+    <p><b>Map &gt; Add External Tileset...</b> and choose the <code>.tsx</code> or
+    <code>.tsj</code>. Tiled 1.10 and later load it. Keep Tiled open, export from
+    GIMP, and look: Tiled reloads a changed tileset image by itself, and a changed
+    <code>.tsx</code> if you have no unsaved changes in it.</p>
+  </div>
+  <div>
+    <h2><span class="tid t7">7</span>In Godot 4</h2>
+    <p>Export into your Godot project, so that the <code>.tres</code> refers to the PNG
+    as <code>res://...</code>. In a TileMapLayer, set <b>Tile Set</b> to the <code>.tres</code>.
+    For pixel art set the texture filter to Nearest. Properties are custom data
+    layers, collision is physics layer 0. The <code>.tres</code> is written as Godot
+    4.7 writes TileSets.</p>
+    <p class="note">Can Godot import <code>.xcf</code> itself by asking GIMP? A note on that:
+    <a href="https://github.com/sandbranch/gimp-tileset-export/blob/main/docs/godot.md">docs/godot.md</a>.</p>
+  </div>
+</section>
+
+<section class="sec get" id="get">
+  <h2><span class="tid t8">8</span>Get it</h2>
+  <p class="status"><b>Release status:</b> the first release, 0.1.0, is prepared but
+  not published yet. Until it is, take the two files straight from the repository;
+  there is nothing to build.</p>
+<pre class="term"><code>git clone https://github.com/sandbranch/gimp-tileset-export
+mkdir -p ~/.config/GIMP/3.2/plug-ins/tileset-export
+cp gimp-tileset-export/tileset-export/*.py ~/.config/GIMP/3.2/plug-ins/tileset-export/
+chmod +x ~/.config/GIMP/3.2/plug-ins/tileset-export/tileset-export.py</code></pre>
+  <p>Then restart GIMP. It adds <b>File &gt; Export Tileset...</b> and <b>File &gt;
+  Repeat Tileset Export</b>. On Windows the folder is
+  <code>%APPDATA%\GIMP\3.2\plug-ins\tileset-export\</code>, on macOS
+  <code>~/Library/Application Support/GIMP/3.2/plug-ins/tileset-export/</code>
+  (neither was tried).</p>
+  <p class="note">Needs GIMP 3.2 with its Python 3 support (on Debian and Ubuntu,
+  <code>sudo apt install gimp</code>); tested with the native GIMP 3.2.8 of Ubuntu.
+  GIMP 3.0 was not tried.</p>
+</section>
+
+<section class="sec" id="limits">
+  <h2><span class="tid t9">9</span>Limits</h2>
+  <ul>
+    <li>One tileset per XCF, from one grid; rectangular tiles only (no isometric or hexagonal).</li>
+    <li>No image collection tilesets, no Godot occlusion or navigation layers, no alternative tiles, only physics layer 0.</li>
+    <li>A label applies to one tile. What you change in Tiled or Godot other than Wang sets and terrains is replaced at the next export: make it in GIMP.</li>
+    <li>LDtk, which reads PNG tilesets, has no metadata format here yet.</li>
+  </ul>
+</section>
+
+<section class="sec lineage" id="lineage">
+  <h2><span class="tid t10">10</span>Before this</h2>
+  <p>Tileset Export is new code, written for the formats of
+  <a href="https://www.mapeditor.org/">Tiled</a> (by Thorbj&oslash;rn Lindeijer and
+  contributors) and
+  <a href="https://docs.godotengine.org/en/stable/tutorials/2d/using_tilesets.html">Godot's TileSets</a>,
+  and checked against both programs' own readers and writers. GIMP users have
+  made game tiles for a long time; two scripts from the old GIMP plug-in registry
+  did parts of this job for GIMP 2:</p>
+  <dl>
+    <dt><a href="https://web.archive.org/web/20130312200318/http://registry.gimp.org/node/24816">Respace Tiles</a>
+      <small>Premik, 2010, Script-Fu</small></dt>
+    <dd>Added and removed a tileset's margin and spacing, and filled the new spaces
+      by copying each tile's border rows and columns.</dd>
+    <dt><a href="https://web.archive.org/web/20130101120218/http://registry.gimp.org:80/node/1771">Sprite tape</a>
+      <small>FedeX, 2008, Python</small></dt>
+    <dd>Made a sprite "tape" for 2D games from separate images.</dd>
+  </dl>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p><b>Tileset Export for GIMP 3</b> is free software under the
+  <a href="https://github.com/sandbranch/gimp-tileset-export/blob/main/COPYING">GNU GPL, version 3 or later</a>.</p>
+  <p><a href="https://github.com/sandbranch/gimp-tileset-export">Source on GitHub</a>
+  &middot; <a href="https://github.com/sandbranch/gimp-tileset-export/issues">Issues</a>
+  &middot; <a href="https://github.com/sandbranch">More sandbranch plug-ins</a></p>
+  <p class="family">Goes well with <a href="https://sandbranch.github.io/gimp-uv-tools/">UV Tools</a>
+  and <a href="https://sandbranch.github.io/gimp-blender-link/">GIMP Link for Blender</a>.</p>
+</footer>
+
+</body>
+</html>
