@@ -269,6 +269,19 @@ laid out again: a margin of N and a spacing of 2N, which the `.tsx` and
 does not need it: its atlases pad tiles themselves
 (`use_texture_padding`, on by default).
 
+## Download
+
+[Release 0.1.0](https://github.com/sandbranch/gimp-tileset-export/releases/tag/v0.1.0): download
+[`gimp-tileset-export-0.1.0.zip`](https://github.com/sandbranch/gimp-tileset-export/releases/download/v0.1.0/gimp-tileset-export-0.1.0.zip) and unpack it into
+GIMP's plug-in folder, then restart GIMP:
+
+    mkdir -p ~/.config/GIMP/3.2/plug-ins
+    unzip gimp-tileset-export-0.1.0.zip -d ~/.config/GIMP/3.2/plug-ins
+
+Python only, nothing to build; GIMP 3.2 with its Python support. Checked
+with GIMP 3.2.8 on Ubuntu 26.04.1 LTS. `INSTALL.txt` in the folder has
+the Windows and macOS folders. Or install from the repository as below.
+
 ## Install
 
 Both files, `tileset-export.py` and `tileset_model.py`, go into a folder
